@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.db-shm
+*.db-wal
+streamlit_*.log
+*.bat
+.DS_Store
+.vscode/
+.idea/

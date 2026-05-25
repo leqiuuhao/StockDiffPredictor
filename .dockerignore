@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+.git
+*.db-shm
+*.db-wal
+streamlit_*.log
+*.bat
+README.md
+股票预测.txt
+增加功能.txt
+deploy/

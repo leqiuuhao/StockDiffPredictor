@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  stock-predictor:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: stock-predictor
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    volumes:
+      - stock_data:/app/stock_cache.db
+    environment:
+      - TZ=Asia/Shanghai
+      - STOCK_DB_PATH=/app/stock_cache.db
+      - STOCK_CACHE_HOURS=4
+      - STOCK_PASSWORD_SALT=ecs_deploy_salt_2026
+      - STOCK_SMOOTH_METHOD=ema
+      - STOCK_SMOOTH_PERIOD=12
+      - STOCK_EPS=0.01
+      - STOCK_REQUEST_TIMEOUT=15
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  stock_data:

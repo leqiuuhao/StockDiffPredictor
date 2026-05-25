@@ -1,0 +1,20 @@
+{
+  "packages": [
+    "python311",
+    "pipenv"
+  ],
+  "env": {
+    "STOCK_DB_PATH": "stock_cache.db",
+    "STOCK_CACHE_HOURS": "4",
+    "STOCK_REQUEST_TIMEOUT": "30"
+  },
+  "shell": {
+    "init_hook": [
+      "pip install -r requirements.txt -q"
+    ],
+    "scripts": {
+      "dev": "streamlit run app.py --server.port 8503",
+      "prod": "streamlit run app.py --server.port 8501 --server.address 0.0.0.0"
+    }
+  }
+}
